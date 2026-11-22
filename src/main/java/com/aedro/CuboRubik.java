@@ -49,6 +49,30 @@ public class CuboRubik {
         }
     }
 
+    /** Una línea de texto por pegatina: posición, normal y color. */
+    public List<String> exportar() {
+        List<String> lineas = new ArrayList<>();
+        for (Pegatina p : pegatinas) {
+            lineas.add(p.x() + " " + p.y() + " " + p.z() + " "
+                    + p.nx() + " " + p.ny() + " " + p.nz() + " " + p.color().getRGB());
+        }
+        return lineas;
+    }
+
+    /** Carga el estado; si el texto no es válido lanza excepción y el cubo no cambia. */
+    public void importar(List<String> lineas) {
+        List<Pegatina> nuevas = new ArrayList<>();
+        for (String linea : lineas) {
+            String[] t = linea.trim().split(" ");
+            if (t.length != 7) throw new IllegalArgumentException("Línea inválida");
+            nuevas.add(new Pegatina(
+                    Integer.parseInt(t[0]), Integer.parseInt(t[1]), Integer.parseInt(t[2]),
+                    Integer.parseInt(t[3]), Integer.parseInt(t[4]), Integer.parseInt(t[5]),
+                    new Color(Integer.parseInt(t[6]))));
+        }
+        if (nuevas.size() != 54) throw new IllegalArgumentException("Faltan pegatinas");
+        pegatinas = nuevas;
+    }
     public List<Pegatina> pegatinas() {
         return Collections.unmodifiableList(pegatinas);
     }
